@@ -3,7 +3,7 @@ import './Card.css'
 import ReactMarkdown from 'react-markdown'
 import remarkGemoji from 'remark-gemoji'
 import remarkGfm from 'remark-gfm'
-import { FaStar, FaCodeBranch, FaGithub, FaChevronDown } from 'react-icons/fa'
+import { FaStar, FaCodeBranch, FaGithub, FaChevronDown, FaExternalLinkAlt } from 'react-icons/fa'
 
 export default function GitHubCardItem({ project, expanded, onToggle }) {
   const cardRef = useRef(null)
@@ -46,7 +46,18 @@ export default function GitHubCardItem({ project, expanded, onToggle }) {
             >
               <FaStar size={13} /> <strong>{project.stargazers_count}</strong>
               <FaCodeBranch size={13} /> <strong>{project.forks_count}</strong>
-              <FaGithub size={13} />
+            </a>
+            <a
+              href={project.html_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="card-repo-link"
+              aria-label={`View ${project.name} on GitHub (opens in a new tab)`}
+            >
+              <FaGithub size={16} />
+              <span>GitHub</span>
+              <FaExternalLinkAlt size={11} className="card-repo-link-ext" />
             </a>
           </div>
           <p>{project.description || 'No description'}</p>
