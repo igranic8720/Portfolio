@@ -35,19 +35,19 @@ export default function Title() {
         </div>
         <nav className="hero-links">
           <a href="https://www.linkedin.com/in/ivangranic" target="_blank" rel="noopener noreferrer" className="hero-link">
-            <FaLinkedin size={20} />
+            <FaLinkedin size={16} />
             <span>LinkedIn</span>
           </a>
           <a href="https://github.com/igranic8720" target="_blank" rel="noopener noreferrer" className="hero-link">
-            <FaGithub size={20} />
+            <FaGithub size={16} />
             <span>GitHub</span>
           </a>
           <a href="mailto:ivanmattgranic@outlook.com" className="hero-link">
-            <FaEnvelope size={20} />
+            <FaEnvelope size={16} />
             <span>Email</span>
           </a>
           <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="hero-link">
-            <FaFileAlt size={20} />
+            <FaFileAlt size={16} />
             <span>Resume</span>
           </a>
         </nav>

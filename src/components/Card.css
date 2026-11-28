@@ -6,16 +6,14 @@
   gap: 12px;
   background-color: var(--card-bg);
   padding: 18px 20px;
-  border-left: 3px solid transparent;
-  border-bottom: 2px solid transparent;
   flex: 1 1 calc(50% - 6px);
   min-width: 0;
   box-sizing: border-box;
   animation: spawn-in 1.4s ease backwards;
   transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s ease,
+    color 0.2s ease,
+    background-color 0.2s ease,
+    filter 0.2s ease,
     flex-basis 1.5s ease;
 }
 
@@ -31,22 +29,47 @@
   cursor: pointer;
 }
 
-.card-hghlght:hover,
+/* Hover / expanded states — same treatment as the hero buttons and navbar tabs */
+.card-hghlght::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+@media (hover: hover) {
+  .card-hghlght:hover {
+    filter: brightness(1.18);
+  }
+
+  .card-hghlght:hover::after {
+    opacity: 0.6;
+    transform: scaleX(0.6);
+  }
+}
+
+/* Tap feedback on touch screens (doesn't stick after release) */
 .card-hghlght:active {
-  background-color: var(--card-bg-hover);
-  border-left-color: var(--accent);
-  border-bottom-color: var(--accent);
-  transform: scale(1.02);
-  z-index: 2;
+  filter: brightness(1.18);
 }
 
 .card-hghlght.card-expanded {
-  background-color: var(--card-bg-hover);
-  border-left-color: var(--accent);
-  border-bottom-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 9%, var(--card-bg));
   flex-basis: 100%;
-  z-index: 10;
-  transform: scale(1);
+}
+
+.card-hghlght.card-expanded::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-hghlght::after { transition: none; }
 }
 
 /* README expand animation */
@@ -225,6 +248,68 @@
   opacity: 0.85;
 }
 
+/* Repo link — same tab style as the hero buttons, pushed to the right of the title row */
+.card-repo-link {
+  position: relative;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--text);
+  border: 1px solid var(--border-dim);
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.card-repo-link svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.card-repo-link-ext {
+  opacity: 0.7;
+}
+
+.card-repo-link::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+@media (hover: hover) {
+  .card-repo-link:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+}
+
+@media (hover: hover) {
+  .card-repo-link:hover::after {
+    opacity: 0.6;
+    transform: scaleX(0.6);
+  }
+}
+
+.card-repo-link:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-repo-link::after { transition: none; }
+}
+
 .card-stats-inline {
   margin-left: auto;
   align-self: center;
@@ -257,17 +342,12 @@
   width: 300px;
   height: auto;
   display: block;
-  border-left: 3px solid transparent;
-  border-bottom: 2px solid transparent;
   filter: grayscale(1);
-  transition: filter 0.3s ease, border-color 0.3s ease;
+  transition: filter 0.3s ease;
 }
 
-.card-hghlght:hover .card-gif,
 .card-hghlght.card-expanded .card-gif {
   filter: grayscale(0);
-  border-left-color: var(--accent);
-  border-bottom-color: var(--accent);
 }
 
 .card-expand-hint {
@@ -281,8 +361,14 @@
   transition: transform 0.3s ease, opacity 0.2s;
 }
 
-.card-hghlght:hover .card-chevron {
-  opacity: 0.6;
+@media (hover: hover) {
+  .card-hghlght:hover .card-chevron {
+    opacity: 0.6;
+  }
+
+  .card-hghlght:hover .card-gif {
+    filter: grayscale(0);
+  }
 }
 
 .card-chevron.rotated {
@@ -307,5 +393,17 @@
 
   .card-row h2 {
     flex: 0 0 100%;
+  }
+
+  .card-repo-link {
+    padding: 10px 14px;
+  }
+
+}
+
+/* Touch screens can't hover, so show the demo GIF in colour */
+@media (hover: none) {
+  .card-gif {
+    filter: none;
   }
 }
